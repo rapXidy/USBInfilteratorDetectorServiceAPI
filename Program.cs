@@ -15,6 +15,7 @@ using USBInfilteratorDetectorServiceAPI.Services.Options;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
+builder.Services.AddHealthChecks();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(options =>
 {
@@ -121,6 +122,7 @@ app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
+app.MapHealthChecks("/health");
 
 await DatabaseInitializer.MigrateAndSeedAsync(app.Services, app.Environment);
 
