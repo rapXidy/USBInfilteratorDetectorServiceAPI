@@ -97,7 +97,7 @@ builder.Services.AddRateLimiter(options =>
 });
 
 var corsOrigins = builder.Configuration.GetSection(AppCorsOptions.SectionName).Get<AppCorsOptions>()?.AllowedOrigins
-                  ?? new[] { "http://localhost:5173" };
+                  ?? new[] { "https://usbinfilteratordetectorserviceclient.netlify.app" };
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("Frontend", policy =>
