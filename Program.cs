@@ -15,6 +15,7 @@ using USBInfilteratorDetectorServiceAPI.Services.Options;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
+builder.Services.AddHealthChecks();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(options =>
 {
@@ -96,7 +97,7 @@ builder.Services.AddRateLimiter(options =>
 });
 
 var corsOrigins = builder.Configuration.GetSection(AppCorsOptions.SectionName).Get<AppCorsOptions>()?.AllowedOrigins
-                  ?? new[] { "http://localhost:5173" };
+                  ?? new[] { "https://usbinfilteratordetectorserviceclient.netlify.app" };
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("Frontend", policy =>
@@ -121,6 +122,7 @@ app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
+app.MapHealthChecks("/health");
 
 await DatabaseInitializer.MigrateAndSeedAsync(app.Services, app.Environment);
 
